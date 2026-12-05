@@ -1,24 +1,27 @@
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace CadAutomation.Services;
 
+[SupportedOSPlatform("windows")]
 public static class ComMemoryCleaner
 {
-  public static void SafeReleaseComObject<T>(ref T? comObject) where T : class
+  /// <summary>
+  /// Releases a COM object so the Inventor process doesn't keep references alive after a job.
+  /// Safe to call with null or with a non-COM object.
+  /// </summary>
+  public static void Release(object? comObject)
   {
-    if (comObject is null) return;
+    if (comObject is null || !Marshal.IsComObject(comObject))
+      return;
 
-    if (Marshal.IsComObject(comObject))
+    try
     {
-      try
-      {
-        Marshal.ReleaseComObject(comObject);
-      }
-      catch
-      {
-        //release exceptions during proccess shutdown
-      }
+      Marshal.FinalReleaseComObject(comObject);
     }
-    comObject = null;
+    catch
+    {
+      // The object may already be disconnected (e.g. Inventor exited). Nothing left to free.
+    }
   }
 }
