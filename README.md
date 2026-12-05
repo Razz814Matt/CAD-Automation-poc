@@ -56,7 +56,12 @@ cd cad-automation-orchestrator
 dotnet run --project src/CadAutomation.Api
 ```
 
-Swagger UI opens at <http://localhost:5199/swagger>.
+Swagger UI opens at <http://localhost:8000/swagger>.
+
+**Everything stays on the local machine.** The API listens on `localhost:8000` only, so it can't be reached from other
+computers on the network. It accepts only `localhost` host names and makes no outbound or cloud calls. The CAD work
+runs against a local Inventor install and files are written to a local folder. To change the port, edit
+`Kestrel:Endpoints:Http:Url` in `appsettings.json`.
 
 ```bash
 dotnet test
@@ -69,7 +74,7 @@ dotnet test
 ```json
 {
   "jobId": "bracket-001",
-  "baseTemplatePath": "C:\templates\bracket.ipt",
+  "baseTemplatePath": "C:\\templates\\bracket.ipt",
   "parametricOverrides": { "Width": 120, "HoleCount": 4 },
   "exportFormat": "STEP"
 }
@@ -81,7 +86,7 @@ dotnet test
 {
   "jobId": "bracket-001",
   "isSuccess": true,
-  "outputFilePath": "C:\exports\bracket-001.step",
+  "outputFilePath": "C:\\exports\\bracket-001.step",
   "errorMessage": null,
   "executionTimeMs": 1203
 }
@@ -112,6 +117,7 @@ Returns the active engine: `{ "status": "ok", "engine": "Mock" }`.
 
 | Setting | Default | Meaning |
 |---|---|---|
+| `Kestrel:Endpoints:Http:Url` | `http://localhost:8000` | Address the API listens on (local machine only) |
 | `CadAutomation:Engine` | `Mock` | `Mock` or `Inventor` |
 | `CadAutomation:OutputRoot` | `C:\exports` | Folder export files are written to |
 | `CadAutomation:MockDelayMs` | `1200` | Simulated work time for the mock |
