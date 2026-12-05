@@ -127,6 +127,8 @@ A production version would add a persistent job store, a watchdog that restarts 
 Note that Autodesk's licensing generally doesn't allow running desktop Inventor as a shared server.
 Inventor Server and Autodesk Platform Services Design Automation are the sanctioned options for that.
 
+## Aurthor Charles R (Matt)
+
 ## License
 
 [MIT](LICENSE)
